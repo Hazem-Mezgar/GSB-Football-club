@@ -1,0 +1,76 @@
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 50% { border-color: var(--primary); }
+  51%, 100% { border-color: transparent; }
+}
+
+@keyframes logoScale {
+  from { transform: scale(1); }
+  50% { transform: scale(1.1) rotate(5deg); }
+  to { transform: scale(1); }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-10px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.logo-click-animation:hover {
+  transform: scale(1.1) rotate(5deg) !important;
+  box-shadow: 0 8px 25px rgba(229, 9, 20, 0.5) !important;
+}
+
+.video-container-hover:hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, var(--primary), transparent, var(--primary-light));
+  opacity: 0.1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hero-logo-responsive {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: var(--space-md) !important;
+  }
+
+  .club-title-responsive {
+    font-size: 2rem !important;
+  }
+
+  .hero-slogan-responsive {
+    font-size: 1.1rem !important;
+  }
+
+  .logo-image-responsive {
+    width: 60px !important;
+    height: 60px !important;
+  }
+}

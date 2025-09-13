@@ -1,0 +1,84 @@
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #232323;
+  color: #fff;
+}
+.dashboard-main {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+.banner img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.matches-section {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 20px;
+}
+.matches-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.matches-header .live {
+  color: #cddc39;
+  font-weight: bold;
+}
+.matches-header input {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: none;
+  margin: 0 10px;
+}
+.matches-header button {
+  background: #232323;
+  color: #fff;
+  border: 1px solid #cddc39;
+  border-radius: 5px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.date-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.date-tabs button {
+  background: #232323;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 5px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.date-tabs .active {
+  background: #cddc39;
+  color: #232323;
+  font-weight: bold;
+}
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.match-card {
+  background: #232323;
+  border-radius: 8px;
+  padding: 15px;
+}
+.match-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.match-live {
+  color: #cddc39;
+  margin-bottom: 8px;
+}

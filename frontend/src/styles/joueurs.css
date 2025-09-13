@@ -1,0 +1,423 @@
+:root {
+  --primary: #e50914;
+  --primary-light: #ff3a30;
+  --primary-dark: #b2070f;
+  --black: #000000;
+  --dark: #0a0a0a;
+  --darker: #050505;
+  --gray: #111111;
+  --light-gray: #1a1a1a;
+  --white: #ffffff;
+  --text: #f1f1f1;
+  --text-secondary: #999999;
+}
+
+/* Layout principal */
+.joueurs-layout {
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at 20% 30%, var(--primary-dark) 0%, transparent 25%),
+    radial-gradient(circle at 80% 70%, var(--primary-dark) 0%, transparent 25%),
+    linear-gradient(var(--darker), var(--black));
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  position: relative;
+}
+
+/* Animation de fond */
+.joueurs-layout::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 30% 40%, var(--primary) 0%, transparent 15%),
+    radial-gradient(circle at 70% 60%, var(--primary) 0%, transparent 15%);
+  opacity: 0.2;
+  pointer-events: none;
+  animation: pulse 8s infinite ease-in-out;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.1; }
+}
+
+/* Conteneur principal centré */
+.joueurs-main {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* Bouton retour */
+.back-link {
+  align-self: flex-start;
+  margin-bottom: 30px;
+  padding: 12px 24px;
+  background: rgba(229, 9, 20, 0.1);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  backdrop-filter: blur(10px);
+}
+
+.back-link:hover {
+  background: rgba(229, 9, 20, 0.2);
+  border-color: var(--primary);
+  transform: translateX(-5px);
+}
+
+/* Card Entraîneur */
+.entraineur-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(145deg, rgba(17, 17, 17, 0.8), rgba(10, 10, 10, 0.9));
+  padding: 30px 40px;
+  border-radius: 20px;
+  margin-bottom: 50px;
+  box-shadow: 
+    0 20px 40px -10px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(229, 9, 20, 0.1);
+  backdrop-filter: blur(10px);
+  max-width: 400px;
+  width: 100%;
+}
+
+.entraineur-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary);
+  box-shadow: 
+    0 0 30px rgba(229, 9, 20, 0.4),
+    0 10px 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.entraineur-card:hover .entraineur-photo {
+  transform: scale(1.05);
+  box-shadow: 
+    0 0 40px rgba(229, 9, 20, 0.6),
+    0 15px 30px rgba(0, 0, 0, 0.7);
+}
+
+.entraineur-info h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--primary);
+  text-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+  font-weight: 700;
+}
+
+.entraineur-info p {
+  margin: 5px 0 0 0;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Titres principaux */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  font-weight: 800;
+  background: linear-gradient(45deg, var(--primary), var(--primary-light));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(229, 9, 20, 0.3);
+}
+
+.poste-title {
+  font-size: 2.2rem;
+  margin: 50px 0 30px;
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.poste-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+/* Section joueurs */
+.joueurs-section {
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+/* Grille des joueurs */
+.joueurs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Carte joueur - Image comme rectangle */
+.joueur-card {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.joueur-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.6),
+    0 0 0 2px rgba(229, 9, 20, 0.5),
+    0 0 30px rgba(229, 9, 20, 0.3);
+}
+
+/* Image joueur (remplace le rectangle) */
+.joueur-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.4s ease;
+  filter: brightness(0.8) contrast(1.1);
+}
+
+.joueur-card:hover .joueur-photo {
+  transform: scale(1.05);
+  filter: brightness(1) contrast(1.2);
+}
+
+/* Overlay avec gradient */
+.joueur-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.joueur-card:hover::before {
+  background: linear-gradient(
+    180deg,
+    rgba(229, 9, 20, 0.1) 0%,
+    transparent 30%,
+    rgba(0, 0, 0, 0.4) 60%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+}
+
+/* Informations joueur en overlay */
+.joueur-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 25px 20px;
+  z-index: 2;
+  text-align: center;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.joueur-card:hover .joueur-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.joueur-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(229, 9, 20, 0.5);
+  line-height: 1.2;
+}
+
+.prenom {
+  color: var(--white);
+  font-weight: 500;
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 2px;
+}
+
+.nom {
+  color: var(--primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  font-size: 1.5rem;
+}
+
+.joueur-info .poste {
+  margin: 8px 0 0 0;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Effet brillant au hover */
+.joueur-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 60%
+  );
+  transform: rotate(30deg);
+  transition: all 0.6s ease;
+  z-index: 3;
+  opacity: 0;
+}
+
+.joueur-card:hover::after {
+  left: 100%;
+  opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .joueurs-list {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  .joueur-card {
+    height: 320px;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  .poste-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .joueurs-layout {
+    padding: 20px 15px;
+  }
+  
+  .joueurs-list {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+  }
+  
+  .joueur-card {
+    height: 280px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  
+  .poste-title {
+    font-size: 1.6rem;
+    margin: 40px 0 20px;
+  }
+  
+  .entraineur-card {
+    padding: 20px 25px;
+    margin-bottom: 40px;
+  }
+  
+  .entraineur-photo {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .entraineur-info h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .joueurs-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .joueur-card {
+    height: 250px;
+  }
+  
+  .joueur-info {
+    padding: 15px 10px;
+  }
+  
+  .joueur-info h3 {
+    font-size: 1.1rem;
+  }
+  
+  .prenom {
+    font-size: 0.9rem;
+  }
+  
+  .nom {
+    font-size: 1.2rem;
+  }
+  
+  .joueur-info .poste {
+    font-size: 0.85rem;
+  }
+}
